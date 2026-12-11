@@ -25,55 +25,56 @@ Aplikasi web inventaris sekolah berbasis **Laravel 11**, **Blade**, **Bootstrap 
 
 ## Langkah Instalasi
 
-1. Masuk ke direktori proyek.
+1. Unduh proyek lalu masuk ke direktorinya
 
-   ```bash
-   cd "Projek Fullstack Sistem Inventaris Sekolah"
-   ```
+    ```bash
+    git clone https://github.com/Musyaffa-Ramdhan/sistem-inventaris-sekolah.git
+    cd sistem-inventaris-sekolah
+    ```
 
 2. Pasang dependensi PHP dan salin berkas lingkungan.
 
-   ```bash
-   composer install
-   copy .env.example .env
-   php artisan key:generate
-   ```
+    ```bash
+    composer install
+    copy .env.example .env
+    php artisan key:generate
+    ```
 
-   Di Linux/macOS gunakan `cp .env.example .env`.
+    Di Linux/macOS gunakan `cp .env.example .env`.
 
 3. Sesuaikan koneksi basis data pada `.env`.
 
-   ```env
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=inventaris_sekolah
-   DB_USERNAME=root
-   DB_PASSWORD=
-   ```
+    ```env
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=inventaris_sekolah
+    DB_USERNAME=root
+    DB_PASSWORD=
+    ```
 
 4. Buat basis data (jika belum ada), lalu jalankan migrasi dan seeder.
 
-   ```sql
-   CREATE DATABASE inventaris_sekolah CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-   ```
+    ```sql
+    CREATE DATABASE inventaris_sekolah CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+    ```
 
-   ```bash
-   php artisan migrate:fresh --seed
-   ```
+    ```bash
+    php artisan migrate:fresh --seed
+    ```
 
 5. Opsional, jika ingin membangun aset bawaan Laravel melalui Vite. Aset antarmuka utama sudah tersedia di `public/css` dan `public/js`, jadi langkah ini tidak wajib.
 
-   ```bash
-   npm install
-   npm run build
-   ```
+    ```bash
+    npm install
+    npm run build
+    ```
 
 6. Jalankan server aplikasi.
 
-   ```bash
-   php artisan serve
-   ```
+    ```bash
+    php artisan serve
+    ```
 
 7. Buka `http://127.0.0.1:8000` di peramban.
 
@@ -81,11 +82,11 @@ Aplikasi web inventaris sekolah berbasis **Laravel 11**, **Blade**, **Bootstrap 
 
 Semua akun menggunakan kata sandi **`password`**.
 
-| Peran | Email | Kata Sandi |
-| --- | --- | --- |
+| Peran | Email                | Kata Sandi |
+| ----- | -------------------- | ---------- |
 | Admin | `admin@sekolah.test` | `password` |
-| User | `maya@sekolah.test` | `password` |
-| User | `ratih@sekolah.test` | `password` |
+| User  | `maya@sekolah.test`  | `password` |
+| User  | `ratih@sekolah.test` | `password` |
 
 ## Data Awal
 
@@ -102,6 +103,7 @@ Seeder menyediakan 4 kategori, 10 barang, 6 peminjaman (3 dikembalikan, 2 dipinj
 - `routes/web.php` dan `routes/auth.php` — definisi rute aplikasi.
 
 ## Catatan keamanan dan batasan
+
 - Proyek memakai Laravel 11 (sesuai brief). Cabang 11 sudah melewati masa dukungan keamanan resmi (12 Maret 2026), sehingga beberapa advisory framework hanya diperbaiki di Laravel 12.60+/13.10+. Aplikasi ini dirancang untuk lingkungan lokal/sekolah dan tidak mengirim email. Untuk deployment publik, upgrade ke Laravel 12 atau lebih baru disarankan.
 - Vite hanya dipakai sebagai paket pengembangan dan tidak dimuat di layout aplikasi.
 - Status peminjaman "terlambat" diperbarui saat halaman dashboard/peminjaman dibuka (tanpa cron).
